@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Stanzin tsultem ❤️ Rigzen Dolma</title>
+
+<style>
+body{
+margin:0;
+font-family:Segoe UI;
+background:linear-gradient(135deg,#ff758c,#ff7eb3);
+color:white;
+text-align:center;
+overflow-x:hidden;
+}
+
+section{
+padding:80px 20px;
+min-height:100vh;
+}
+
+h1{font-size:42px;}
+h2{margin-bottom:20px;}
+
+button{
+padding:15px 30px;
+font-size:18px;
+border:none;
+border-radius:30px;
+cursor:pointer;
+margin:10px;
+}
+
+#yesBtn{
+background:white;
+color:#ff4d6d;
+}
+
+#noBtn{
+background:#fff;
+color:#ff4d6d;
+position:relative;
+}
+
+.fade{
+animation:fadeIn 2s ease;
+}
+
+@keyframes fadeIn{
+from{opacity:0;}
+to{opacity:1;}
+}
+</style>
+</head>
+
+<body>
+
+<!-- WELCOME -->
+<section class="fade">
+<h1>Stanzin ❤️ Rigzen Dolma</h1>
+<h3>The most beautiful chapter of my life 
+    “Out of all the places in the world, I’m so glad our first meeting happened in Jammu… it made the city magical for me.”
+    “The moment I saw you in Jammu, everything around me disappeared.”
+	•	“Jammu will always be special because that’s where my forever began.”
+	•	“I was nervous that day… but the second you smiled, I felt at home.”
+	•	“That first meeting changed my whole life.”
+    “Even the wind in Jammu felt softer that day… maybe because you were there.”
+	•	“The streets of Jammu witnessed the start of our love story.”
+	•	“If I ever go back to Jammu, I’ll only remember your smile.”
+	•	“That day wasn’t just a meeting… it was destiny.” 💕</h3>
+</section>
+
+<!-- LOVE STORY -->
+<section>
+<h2>Our Love Story 💖</h2>
+<p>📅 5 November – The day everything changed.</p>
+<p>💬 From first chat to forever.</p>
+<p>🌸 Every moment with you feels magical.</p>
+<h3 id="counter"></h3>
+</section>
+
+<!-- PROPOSAL -->
+<section>
+<h2>Rigzen Dolma, will you be my forever Valentine? 💖</h2>
+<button id="yesBtn">YES 💖</button>
+<button id="noBtn">NO 😅</button>
+</section>
+
+<!-- SONG -->
+<audio id="perfectSong">
+<source src="perfect.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+
+// DAYS COUNTER
+const startDate=new Date("2024-11-05");
+const today=new Date();
+const diffDays=Math.floor((today-startDate)/(1000*60*60*24));
+document.getElementById("counter").innerHTML=
+"We have been together for "+diffDays+" beautiful days ❤️";
+
+// NO BUTTON RUN AWAY
+const noBtn=document.getElementById("noBtn");
+noBtn.addEventListener("mouseover",function(){
+noBtn.style.position="absolute";
+noBtn.style.left=Math.random()*window.innerWidth+"px";
+noBtn.style.top=Math.random()*window.innerHeight+"px";
+});
+
+// YES BUTTON → CINEMATIC SLIDESHOW
+document.getElementById("yesBtn").onclick=function(){
+
+// Play song
+document.getElementById("yesBtn").onclick=function(){
+    let song = document.getElementById("perfectSong");
+    song.play();
+};
+
+// Replace page with slideshow screen
+document.body.innerHTML = `
+<div id="slideshow" style="
+height:100vh;
+background:black;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+color:white;
+text-align:center;
+">
+
+<img id="slideImage" src="photo1.jpg" style="
+max-width:85%;
+max-height:70vh;
+border-radius:20px;
+opacity:0;
+transition:opacity 2s ease;
+">
+
+<div style="margin-top:30px;font-size:30px;">
+Rigzen Dolma ❤️<br>
+You are my today...<br>
+and all of my tomorrows.
+</div>
+
+</div>
+`;
+
+// PHOTO LIST
+let photos = [
+"74B6CB38-30BF-48B9-BFA7-31653D55BE60_1_105_c.jpeg",
+"4963ED2E-C1FC-453A-8866-406651E4F29B_1_105_c.jpeg",
+"7268A6D3-FF32-47A9-BE23-9C995F04677B_1_105_c.jpeg",
+"7910C3A9-27FE-42C9-B2D9-55AAB784B2DF_1_105_c.jpeg",
+"A7F84427-AE76-4C6D-AA09-3132A68B0BB4_1_105_c.jpeg",
+"B4F6DED1-E619-40E9-AA6A-D3CD7C7460B1_1_105_c.jpeg",
+"ECA7C966-83D3-485A-8421-06A454E1AB93_1_105_c.jpeg"
+];
+
+let index = 0;
+let img = document.getElementById("slideImage");
+
+// Fade in first image
+setTimeout(()=>{
+img.style.opacity = 1;
+},500);
+
+// Change photo every 4 seconds
+setInterval(()=>{
+img.style.opacity = 0;
+
+setTimeout(()=>{
+index++;
+if(index >= photos.length){
+index = photos.length - 1; // stop at last photo
+}
+img.src = photos[index];
+img.style.opacity = 1;
+},2000);
+
+},4000);
+
+};
+
+</script>
+
+</body>
+</html>
